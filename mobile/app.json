@@ -10,11 +10,11 @@
       "android",
       "ios"
     ],
+    "supportsRTL": true,
     "newArchEnabled": true,
     "android": {
       "package": "com.moryohh.halmae",
       "versionCode": 1,
-      "supportsRTL": true,
       "usesCleartextTraffic": false,
       "adaptiveIcon": {
         "backgroundColor": "#0f172a"
