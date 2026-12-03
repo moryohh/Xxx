@@ -10,7 +10,6 @@
       "android",
       "ios"
     ],
-    "newArchEnabled": true,
     "android": {
       "package": "com.moryohh.halmae",
       "versionCode": 1,
