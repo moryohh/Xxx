@@ -10,7 +10,6 @@
       "android",
       "ios"
     ],
-    "supportsRTL": true,
     "newArchEnabled": true,
     "android": {
       "package": "com.moryohh.halmae",
