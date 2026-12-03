@@ -1,0 +1,39 @@
+name: Native Android validation
+on:
+  push:
+    branches: [native-android-foundation]
+    paths:
+      - "mobile/**"
+      - "data/**"
+      - "curriculum.json"
+      - "chemistry-curriculum.json"
+      - "physics-curriculum.json"
+  pull_request:
+    branches: [main]
+    paths:
+      - "mobile/**"
+      - "data/**"
+      - "curriculum.json"
+      - "chemistry-curriculum.json"
+      - "physics-curriculum.json"
+jobs:
+  android-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.1"
+          cache: npm
+          cache-dependency-path: mobile/package.json
+      - name: Install dependencies
+        working-directory: mobile
+        run: npm install --no-audit --no-fund
+      - name: Check Expo dependencies
+        working-directory: mobile
+        run: npx expo-doctor
+      - name: Bundle Android app
+        working-directory: mobile
+        env:
+          EXPO_NO_TELEMETRY: "1"
+        run: npx expo export --platform android --output-dir /tmp/xxx-android-export
