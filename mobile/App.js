@@ -7,12 +7,24 @@ import {subjects} from './src/data/curricula';
 import {lessons} from './src/data/lessonIndex';
 
 const C={navy:'#0f172a',blue:'#0ea5e9',ink:'#1e293b',muted:'#64748b',line:'#e2e8f0',bg:'#f8fafc',green:'#059669'};
+const normalizeLatex=value=>String(value||'')
+ .replace(/\u000c(?=rac\b)/g,'\\f')
+ .replace(/&(?:amp;)?lt;/gi,'<').replace(/&(?:amp;)?gt;/gi,'>')
+ .replace(/&(?:amp;)?#x27;|&#39;|&apos;/gi,"'").replace(/&amp;/gi,'&')
+ .replace(/\\{2,}(?=[()[\]A-Za-z])/g,'\\').replace(/\\+\s+(?=[()[\]])/g,'\\');
+const preserveArabicFormulaSpacing=value=>normalizeLatex(value)
+ .replace(/\\text\{([^{}]*[\u0600-\u06ff][^{}]*)\}/gu,'$1')
+ .replace(/[\u0600-\u06ff][\u0600-\u06ff\s،؛:؟.-]*/gu,run=>{
+   const leading=/^\s/u.test(run)?'\\ ':'',trailing=/\s$/u.test(run)?'\\ ':'';
+   const words=run.trim().split(/\s+/u).filter(Boolean);
+   return words.length?leading+words.map(word=>'\\text{'+word+'}').join('\\ ')+trailing:run;
+ });
 const fileData=f=>lessons[f]||[];
 const htmlJson=v=>JSON.stringify(v).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
 const info=v=>typeof v==='string'?{file:v,label:'صفحة '+((v.match(/^page_(\d+)/)||[])[1]||'?')}:v;
 
 function Formula({value}){
- const [failed,setFailed]=useState(false),formula=String(value||'').replace(/\{(q[^{}]+)\}/g,'{?}');
+ const [failed,setFailed]=useState(false),formula=preserveArabicFormulaSpacing(value).replace(/\{(q[^{}]+)\}/g,'{?}');
  const html='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><style>html,body{margin:0;background:transparent}body{display:flex;justify-content:center;align-items:center;min-height:65px}.m{font-size:21px;text-align:center;direction:ltr}</style></head><body><div id="m" class="m"></div><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script>try{katex.render('+htmlJson(formula)+',document.getElementById("m"),{throwOnError:false,strict:false,trust:false,displayMode:true})}catch(e){document.getElementById("m").textContent='+htmlJson(formula)+'}</script></body></html>';
  return <View style={S.formula}>{failed?<Text style={S.fallback}>{formula}</Text>:<WebView source={{html,baseUrl:'https://cdn.jsdelivr.net'}} originWhitelist={['*']} javaScriptEnabled domStorageEnabled={false} mixedContentMode="never" allowFileAccess={false} allowUniversalAccessFromFileURLs={false} javaScriptCanOpenWindowsAutomatically={false} setSupportMultipleWindows={false} scrollEnabled={false} onError={()=>setFailed(true)} onHttpError={()=>setFailed(true)} onShouldStartLoadWithRequest={r=>r.url==='about:blank'||r.url.startsWith('https://cdn.jsdelivr.net/')} style={S.web}/>}</View>;
 }
