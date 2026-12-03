@@ -15,7 +15,6 @@
     "android": {
       "package": "com.moryohh.halmae",
       "versionCode": 1,
-      "usesCleartextTraffic": false,
       "adaptiveIcon": {
         "backgroundColor": "#0f172a"
       }
