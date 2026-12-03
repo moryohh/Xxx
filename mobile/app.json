@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "حل معي",
+    "slug": "hal-mai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "halmai",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.moryohh.halmae",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0f172a"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.moryohh.halmae",
+      "supportsTablet": true
+    },
+    "extra": {
+      "appVariant": "native"
+    }
+  }
+}
