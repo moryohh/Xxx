@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import katex from 'katex'
 import {
-  Apple, ArrowRight, BookOpen, Calculator, ChevronLeft, Eraser, Heart,
+  Apple, ArrowRight, BookOpen, Calculator, ChevronLeft, Download, Eraser, Heart,
   HelpCircle, Home, Lightbulb, Palette, Pen, Redo2, Share2, Sparkles,
   Trash2, Undo2, X
 } from 'lucide-react'
@@ -153,10 +153,17 @@ function PracticeEquation({ step }) {
   return <div className="practice-equation" ref={hostRef} dir="ltr"><div className="practice-equation-content" ref={contentRef} style={{fontSize}}>{formulas.map((formula, index) => <div className="practice-equation-line" key={`${index}-${formula}`} dangerouslySetInnerHTML={{__html:renderFormula(formula)}} />)}</div></div>
 }
 
+const appDownloadUrl = import.meta.env.VITE_ANDROID_APP_URL || '';
+
 function Header({ apples, hearts, onHome }) {
   return <header className="game-header">
     <div className="score"><span className="pill heart"><Heart size={17} fill="currentColor"/>{hearts}</span><span className="pill apple"><Apple size={17} fill="currentColor"/>{apples}</span></div>
-    <button className="icon-button" onClick={onHome}><Home size={18}/><span>الرئيسية</span></button>
+    <div className="header-actions">
+      <a className={`icon-button download-app ${appDownloadUrl ? '' : 'coming-soon'}`} href={appDownloadUrl || '#'} aria-disabled={!appDownloadUrl} onClick={event => { if (!appDownloadUrl) event.preventDefault() }} target={appDownloadUrl ? '_blank' : undefined} rel={appDownloadUrl ? 'noopener noreferrer' : undefined}>
+        <Download size={18}/><span>{appDownloadUrl ? 'تنزيل التطبيق' : 'التطبيق قريباً'}</span>
+      </a>
+      <button className="icon-button" onClick={onHome}><Home size={18}/><span>الرئيسية</span></button>
+    </div>
   </header>
 }
 

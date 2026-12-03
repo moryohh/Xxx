@@ -27,3 +27,6 @@ html,body{overscroll-behavior-y:none}
 /* Solved equations read like one continuous model solution. */
 .solution-step.done{margin:0;padding:3px 12px;border:0;border-radius:0;background:transparent;box-shadow:none}.solution-step.done .equation{min-height:42px}.solution-step.done+.solution-step.done{border-top:0}.solution-step.done+.solution-step:not(.done){margin-top:14px}.problem-card+.solution-step.done{padding-top:8px}
 @media(max-width:700px){.topic-list-button,.exercise-list>button{padding:13px 11px}.exercise-name{font-size:16px}.solution-step.done{padding:2px 4px}.solution-step.done .equation{min-height:38px}}
+
+/* Native app download link; activated by VITE_ANDROID_APP_URL after Play Store release. */
+.header-actions{display:flex;align-items:center;gap:8px}.download-app{text-decoration:none;background:#0f766e!important;color:#fff!important}.download-app.coming-soon{opacity:.72;cursor:default}
